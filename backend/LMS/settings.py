@@ -88,20 +88,28 @@ WSGI_APPLICATION = 'LMS.wsgi.application'
     #}
 #}
 
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.mysql',
-        'NAME': 'test',
-        'USER': '25vNMiy89JNP34L.root',
-        'PASSWORD': 'zcw28IsivE61N48u',
-        'HOST': 'gateway01.ap-southeast-1.prod.aws.tidbcloud.com',
-        'PORT': '4000',
-        'OPTIONS': {
-            'init_command': "SET sql_mode='STRICT_TRANS_TABLES'",
-            'ssl_mode': 'REQUIRED',
-        },
+if os.environ.get("RENDER"):
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.mysql',
+            'NAME': os.environ.get('DB_NAME', 'test'),
+            'USER': os.environ.get('DB_USER', '25vNMiy89JNP34L.root'),
+            'PASSWORD': os.environ.get('DB_PASSWORD', 'zcw28IsivE61N48u'),
+            'HOST': os.environ.get('DB_HOST', 'gateway01.ap-southeast-1.prod.aws.tidbcloud.com'),
+            'PORT': os.environ.get('DB_PORT', '4000'),
+            'OPTIONS': {
+                'init_command': "SET sql_mode='STRICT_TRANS_TABLES'",
+                'ssl_mode': 'REQUIRED',
+            },
+        }
     }
-}
+else:
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.sqlite3',
+            'NAME': BASE_DIR / 'db.sqlite3',
+        }
+    }
 
 
 # Password validation
@@ -142,7 +150,7 @@ STATIC_URL = 'static/'
 STATICFILES_DIR=[os.path.join(BASE_DIR,'static')]
 
 CORS_ALLOWED_ORIGINS=[
-     "https://project-new-orpin.vercel.app/",
+     "https://project-new-orpin.vercel.app",
     "http://localhost:5173",
     "http://localhost:5176",
 ]
