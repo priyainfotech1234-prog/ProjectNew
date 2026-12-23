@@ -30,7 +30,7 @@ function UserDashboard(){
         e.preventDefault();
         console.log("formdata",formData);
         try{
-            const response=await axios.put('http://localhost:8000/api/update/',formData,{
+            const response=await axios.put('https://projectnew-14ho.onrender.com/api/update/',formData,{
                 withCredentials: true
             });
             alert("Updated Successfully");
@@ -43,7 +43,7 @@ function UserDashboard(){
     const handleView=async(e)=>{
         e.preventDefault();
         try{
-            const response=await axios.get(`http://localhost:8000/api/read/${user.id}/`,{
+            const response=await axios.get(`https://projectnew-14ho.onrender.com/api/read/${user.id}/`,{
                 withCredentials:true
             });
             console.log("User Details",response.data);
@@ -56,7 +56,7 @@ function UserDashboard(){
     };
     const handleDelete=async(id)=>{
         try{
-            const response=await axios.delete(`http://localhost:8000/api/delete/${id}/`,{
+            const response=await axios.delete(`https://projectnew-14ho.onrender.com/api/delete/${id}/`,{
                 withCredentials:true
             });
             setUsersList(usersList.filter((alluser)=>alluser[0]!==id));
